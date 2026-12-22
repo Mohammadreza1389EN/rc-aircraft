@@ -87,4 +87,4 @@ This project is still under development, and this repository will be updated as 
 
 For more information about this project and my other works, visit my personal website:
 
-🌐 [asadidev.ir](https://asadidev.ir/rc-aircraft.html)
+🌐 [asadidev.ir](https://asadidev.ir/pages/rc-aircraft.html)
