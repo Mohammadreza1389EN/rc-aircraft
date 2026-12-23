@@ -1,90 +1,141 @@
-# RC Aircraft Project
+# ✈️ RC Fixed-Wing Aircraft Project
 
-An experimental Radio-Controlled (RC) aircraft project focused on aircraft design, construction, embedded systems, wireless communication, and telemetry.
+### Embedded Systems | STM32 | LoRa Communication
 
-## Overview
+![STM32](https://img.shields.io/badge/Platform-STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
+![LoRa](https://img.shields.io/badge/Communication-LoRa_433MHz-008080?style=for-the-badge)
+![AES-128](https://img.shields.io/badge/Encryption-AES--128-6A5ACD?style=for-the-badge)
+![Experimental](https://img.shields.io/badge/Status-Experimental-orange?style=for-the-badge)
 
-This project involves the design and construction of a fixed-wing RC aircraft. The aircraft combines a wooden airframe with an STM32-based control system and a LoRa wireless communication system.
+> An experimental fixed-wing aircraft combining custom construction, embedded control, encrypted wireless communication, and telemetry.
 
-The main goal is to develop an aircraft with reliable radio communication, responsive control surfaces, and real-time telemetry.
+---
 
-## Aircraft Structure
+## 📌 Overview
 
-The aircraft features a wooden wing structure consisting of 10 individual wooden airfoil sections connected using balsa wood reinforcement rods to improve structural strength.
+This project focuses on the design and construction of an experimental **radio-controlled fixed-wing aircraft**.
 
-The wing incorporates a polyhedral design, with upward-angled outer wing sections.
+It combines a custom wooden airframe, an STM32-based electronic control system, LoRa wireless communication, AES-128 encryption, and bidirectional telemetry.
 
-## Electronic Systems
+The main goal is to explore aircraft design, embedded software, wireless communication, and system integration.
 
-### 1. Radio Communication
+## 🛩️ Aircraft Structure
+
+The aircraft features a wooden wing made of **10 individual airfoil sections**, reinforced with balsa wood rods.
+
+The wing uses a **polyhedral configuration**, with upward-angled outer sections.
+
+**Structural characteristics:**
+- Wooden airfoil sections
+- Balsa wood reinforcement
+- Polyhedral wing geometry
+- Custom airframe construction
+
+## 🧠 System Architecture
+
+### 1. Wireless Communication — LoRa
 
 The communication system uses two LoRa-02 modules operating at 433 MHz.
 
-- **Frequency:** 433 MHz
-- **Maximum transmission power:** 100 mW (20 dBm)
-- **Theoretical communication range:** Up to 6 km under ideal conditions
-- **Communication interface:** SPI
+| Parameter | Specification |
+|:---|:---|
+| Modules | 2 × LoRa-02 |
+| Operating Frequency | 433 MHz |
+| Maximum Transmit Power | 20 dBm (100 mW) |
+| Theoretical Range | Up to 6 km under ideal conditions |
+| Interface | SPI |
 
-### 2. Data Encryption
+### 2. Data Encryption — AES-128
 
-AES-128 encryption is used to encrypt control packets before wireless transmission. The receiver uses the same encryption key to decrypt the received data.
+Control packets are encrypted using **AES-128** before wireless transmission. The receiving system uses the corresponding key to decrypt incoming packets.
 
-### 3. Transmitter
+### 3. Ground Transmitter
 
-The ground-based radio controller features two joysticks that provide control inputs, including:
+The ground controller uses two joysticks to capture pilot inputs.
 
-- Throttle
-- Roll
-- Pitch
-- Yaw
+The STM32 microcontroller handles input reading, filtering, packet encryption, and communication with the LoRa module through SPI.
 
-An STM32 microcontroller reads and filters the input signals, encrypts the control data using AES-128, and sends the encrypted packets to the LoRa module through SPI.
+**Control Inputs:**
 
-### 4. Receiver and Processing System
+`Throttle` · `Roll` · `Pitch` · `Yaw`
 
-The onboard STM32 microcontroller receives wireless packets through the LoRa module, decrypts the data, and processes the control commands.
+### 4. Onboard Receiver
 
-The processed values are then used to control the aircraft's servos and other control systems.
+The onboard STM32 system receives wireless packets through the LoRa module.
 
-### 5. Telemetry System
+Its responsibilities include:
+- Receiving wireless data
+- Decrypting control packets
+- Processing received commands
+- Interfacing with the aircraft's servo and control systems
 
-The aircraft includes a bidirectional telemetry system that sends information back to the ground controller.
+### 5. Bidirectional Telemetry
 
-The transmitted telemetry data includes:
+The aircraft sends telemetry information back to the ground controller.
 
-- Received Signal Strength Indicator (RSSI)
-- Signal-to-Noise Ratio (SNR)
-- Battery voltage
-- Packet counter
+| Parameter | Description |
+|:---|:---|
+| RSSI | Received Signal Strength Indicator |
+| SNR | Signal-to-Noise Ratio |
+| Battery Voltage | Aircraft battery status |
+| Packet Counter | Communication packet tracking |
 
-Telemetry information is displayed on the radio controller's screen.
+Telemetry information is displayed on a **128×64 OLED screen** integrated into the ground controller.
 
-## Current Challenges
+## ⚖️ Center of Gravity & Current Challenges
 
-Due to the aircraft's long tail and center-of-gravity imbalance, approximately 400 grams of lead ballast had to be installed in the nose. The battery was also moved as far forward as possible to improve balance.
+Aircraft balance has been one of the main challenges during development.
 
-During the first takeoff attempt, motor misalignment caused the aircraft to deviate from a straight path, preventing a successful takeoff.
+Due to the long tail and center-of-gravity imbalance, approximately **400g of nose ballast** was required. The battery was also moved forward to improve balance.
 
-## Future Improvements
+During the first takeoff attempt, motor misalignment caused the aircraft to deviate from its intended straight path, preventing a successful takeoff.
 
-Planned improvements include:
+This highlighted the importance of mechanical alignment, weight distribution, and system integration.
 
-- Introducing a dual-motor configuration with independently controlled motors.
-- Improving yaw control.
-- Refining the aircraft's balance and propulsion system.
-- Further testing and improving the telemetry and communication systems.
+## 🧪 Development Status
 
-This project is still under development, and this repository will be updated as new improvements and test results become available.
+![Under Development](https://img.shields.io/badge/Development-Under_Development-orange?style=flat-square)
 
-## Repository Contents
+The project has progressed through airframe construction, electronic integration, and initial testing.
 
-- `Source-Code/` – Main project source code.
-- `Test-Code/` – Experimental and testing code.
-- `Aircraft-Blueprints/` – Aircraft drawings, dimensions, and design plans.
-- `Images/` – Aircraft photos and construction details
+The first takeoff attempt was unsuccessful. Further refinement and testing are still required before successful flight can be established.
 
-- ## More Information
+## 🔧 Future Improvements
 
-For more information about this project and my other works, visit my personal website:
+Planned development areas include:
 
-🌐 [asadidev.ir](https://asadidev.ir/pages/rc-aircraft.html)
+- Exploring a dual-motor configuration
+- Improving yaw control
+- Refining center-of-gravity distribution
+- Improving propulsion-system integration
+- Further evaluating communication and telemetry
+- Continuing aircraft development and testing
+
+## 🛠️ Technologies & Tools
+
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![STM32](https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
+![LoRa](https://img.shields.io/badge/LoRa-433MHz-008080?style=for-the-badge)
+![AES-128](https://img.shields.io/badge/AES--128-Encryption-6A5ACD?style=for-the-badge)
+![SPI](https://img.shields.io/badge/SPI-Communication-555555?style=for-the-badge)
+![OLED](https://img.shields.io/badge/OLED-128x64-444444?style=for-the-badge)
+
+## 📂 Repository Structure
+
+```text
+RC-Aircraft/
+├── Source-Code/
+├── Test-Code/
+├── Aircraft-Blueprints/
+└── Images/
+```
+
+## 🌐 More Information
+
+For more details, project updates, and other engineering projects:
+
+[**Visit the RC Aircraft Project Page**](https://asadidev.ir/pages/rc-aircraft.html)
+
+---
+
+*Designed, built, and developed by Mohammadreza Asadi.*
