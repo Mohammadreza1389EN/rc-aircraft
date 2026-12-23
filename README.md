@@ -1,5 +1,4 @@
 # ✈️ RC Fixed-Wing Aircraft Project
-
 ### Embedded Systems | STM32 | LoRa Communication
 
 ![STM32](https://img.shields.io/badge/Platform-STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
@@ -18,6 +17,8 @@ This project focuses on the design and construction of an experimental **radio-c
 It combines a custom wooden airframe, an STM32-based electronic control system, LoRa wireless communication, AES-128 encryption, and bidirectional telemetry.
 
 The main goal is to explore aircraft design, embedded software, wireless communication, and system integration.
+
+![RC Fixed-Wing Aircraft](https://asadidev.ir/images/uploads/1796845079427-airplane.png)
 
 ## 🛩️ Aircraft Structure
 
